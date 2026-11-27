@@ -44,7 +44,7 @@ document.head.appendChild(css);
 
 Kit.start({
   id: 'dicebloom', title: 'Dicebloom', accent: ['#7ee081', '#3f9a52'],
-  help: ['Tap a block, then tap another one to move its top dice. They can go on the same number or into an empty block.', 'Collect 10 dice of one number in a block: they bloom into 2 dice of the next number.', 'ROLL adds one die to every open block.', 'Reach the level goal before every block is full.'],
+  help: ['Tap a block, then tap another one to move its top dice. They can go on the same number or into an empty block.', 'Collect 10 dice of one number in a block: they bloom into 2 dice of the next number.', 'ROLL adds 1 to 3 dice to every open block.', 'Reach the level goal before every block is full.'],
   tips: { 0: 'Put 10 matching dice in one block' },
   level(i, api) {
     const open = OPEN[i], goal = SETS[i];
@@ -64,7 +64,11 @@ Kit.start({
 
     function deal() {
       const [lo, hi] = range(); let added = 0;
-      for (let k = 0; k < open; k++) if (blocks[k].length < CAP) { blocks[k].push(lo + Math.floor(api.rng() * (hi - lo + 1))); added++; }
+      for (let k = 0; k < open; k++) {
+        // each block gets 1, 2 or 3 dice of one number (fewer if it is nearly full)
+        const n = Math.min(1 + Math.floor(api.rng() * 3), CAP - blocks[k].length), v = lo + Math.floor(api.rng() * (hi - lo + 1));
+        for (let d = 0; d < n; d++) { blocks[k].push(v); added++; }
+      }
       return added;
     }
     function bloom(k) {

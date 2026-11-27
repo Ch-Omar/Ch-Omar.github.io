@@ -121,6 +121,11 @@ h1 { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; font-si
 .card p { margin: 0; color: var(--muted); line-height: 1.4; flex: 1; }
 .prog { font-size: 14px; color: var(--muted); }
 .prog.on { color: var(--c); }
+.search { display: block; width: 100%; max-width: 480px; margin: 0 0 10px; padding: 14px 18px; border-radius: 16px; border: 2px solid rgba(255,255,255,.15); background: var(--panel); color: var(--text); font: inherit; font-size: 17px; }
+.search::placeholder { color: var(--muted); }
+.search:focus { outline: none; border-color: var(--primary); }
+.found { color: var(--muted); font-size: 14px; margin: 0 0 18px; min-height: 20px; }
+.card[hidden] { display: none; }
 footer { color: var(--muted); font-size: 14px; margin-top: 32px; }
 </style>
 </head>
@@ -129,6 +134,8 @@ footer { color: var(--muted); font-size: 14px; margin-top: 32px; }
   <nav><a class="home" href="/">Portfolio</a><a href="/#contact">Contact</a></nav>
   <h1>Games</h1>
   <p class="lead">Puzzle prototypes I am testing for my next mobile game. Each one has up to 10 levels. Play a few on your phone, and rate each one from 0 to 10 (the ★ button in every game) so I know which one to build for real.</p>
+  <input class="search" id="search" type="search" placeholder="Search by game name or number…" aria-label="Search games" autocomplete="off" enterkeyhint="search">
+  <p class="found" id="found" aria-live="polite"></p>
   <div class="grid">${cards}
   </div>
   <footer>Your progress is saved on this device. To improve the games, each level you play is also counted anonymously (game, level, time, win or lose, and your 0 to 10 rating), with no name, account or contact details.</footer>
@@ -146,6 +153,29 @@ document.querySelectorAll('[data-prog]').forEach(el => {
     if (r !== null) el.textContent += ' · you rated it ' + r + '/10';
   } catch (e) {}
 });
+</script>
+<script>
+// search: a number finds the games whose number starts with it (3 finds 3, 30 and 31); otherwise every typed word must appear in its name or description. Enter opens a single match
+(() => {
+  const box = document.getElementById('search'), found = document.getElementById('found'), cards = [...document.querySelectorAll('.card')];
+  const clean = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const texts = cards.map(c => clean([c.querySelector('h2'), c.querySelector('p')].map(e => e.textContent).join(' ')));
+  const numbers = cards.map(c => Number(c.querySelector('.num').textContent));
+  const shown = () => cards.filter(c => !c.hidden);
+  function filter() {
+    const words = clean(box.value).split(/\\s+/).filter(Boolean);
+    const asNumber = /^\\d+$/.test(box.value.trim()) ? Number(box.value) : null;
+    cards.forEach((c, i) => { c.hidden = asNumber !== null ? !String(numbers[i]).startsWith(String(asNumber)) : !words.every(w => texts[i].includes(w)); });
+    const n = shown().length;
+    found.textContent = !words.length ? '' : n ? n + (n === 1 ? ' game found' : ' games found') : 'No game matches your search.';
+  }
+  box.addEventListener('input', filter);
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { box.value = ''; filter(); }
+    if (e.key === 'Enter' && box.value.trim() && shown().length === 1) location.href = shown()[0].href;
+  });
+  filter();
+})();
 </script>
 </body>
 </html>
