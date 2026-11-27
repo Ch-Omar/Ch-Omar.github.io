@@ -37,6 +37,7 @@ export const GAMES = [
   { id: 'brick', title: 'Brick Bash', color: '#f0505e', pitch: 'Bounce the ball with your paddle and break every brick.' },
   { id: 'gems', title: 'Gem Swap', color: '#c9a8ff', pitch: 'Swap gems to make lines of three and collect the goal before moves run out.' },
   { id: 'tap', title: 'Tap Rush', color: '#ffc83d', pitch: 'Tap the circles before they vanish, and never the bombs.' },
+  { id: 'dicebloom', title: 'Dicebloom', color: '#7ee081', pitch: 'Move dice and collect 10 of a number. They bloom into 2 of the next one.' },
 ];
 
 const head = (title, desc) => `<!doctype html>

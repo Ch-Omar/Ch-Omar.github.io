@@ -8,6 +8,7 @@ const grid = (n, x0, y0, s, fill, gap = 2) => { let o = ''; for (let y = 0; y < 
 const eyes = (x, y) => circ(x - 2.5, y, 1.6, W) + circ(x + 2.5, y, 1.6, W);
 
 export const ICONS = {
+  dicebloom: rect(8, 28, 22, 22, W, 5) + circ(14, 34, 2.5, '#1b1530') + circ(24, 44, 2.5, '#1b1530') + rect(34, 28, 22, 22, '#ffe08a', 5) + circ(40, 34, 2.5, '#1b1530') + circ(45, 39, 2.5, '#1b1530') + circ(50, 44, 2.5, '#1b1530') + circ(32, 11, 5, G) + circ(23, 17, 5, G) + circ(41, 17, 5, G) + circ(32, 18, 4, Y),
   noodle: line('M10 14 C 22 14, 22 30, 34 30 S 46 18, 54 18', Y, 8) + eyes(54, 18) + line('M12 40 L 12 22', R, 8) + eyes(12, 21) +
     `<path d="M8 46 Q 32 64 56 46 Z" fill="${L}" opacity=".35"/>` + line('M8 46 Q 32 64 56 46', L, 3),
   tilt: rect(6, 6, 52, 52, '#2b4b8c', 8) + rect(12, 12, 40, 40, '#0d1e45', 4) + rect(30, 24, 8, 8, '#3a5fa8', 2) +
